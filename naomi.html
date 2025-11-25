@@ -1,0 +1,161 @@
+
+<html="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Top 10 Delicacies in Luzon</title>
+  <style>
+    :root{--bg:#f8fafc;--card:#ffffff;--accent:#c2410c}
+    *{box-sizing:border-box}
+    body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0; background:var(--bg); color:#111}
+    header{background:linear-gradient(90deg, rgba(196,65,12,0.06), rgba(0,0,0,0.02)); padding:28px 20px; text-align:center}
+    header h1{margin:0;font-size:clamp(20px,3vw,30px)}
+    header p{margin:6px 0 0;color:#444}
+    .container{max-width:1100px;margin:28px auto;padding:0 18px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+    .card{background:var(--card);border-radius:12px;box-shadow:0 6px 18px rgba(16,24,40,0.06);overflow:hidden;display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;display:block}
+    .card .body{padding:14px 16px;flex:1;display:flex;flex-direction:column}
+    .tag{font-size:12px;padding:6px 10px;border-radius:999px;background:#fff5f3;color:var(--accent);display:inline-block;margin-bottom:8px;border:1px solid rgba(196,65,12,0.08)}
+    h3{margin:0 0 8px;font-size:18px}
+    p.desc{margin:0 0 12px;color:#444;line-height:1.45;font-size:14px}
+    .meta{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#666}
+    footer{max-width:1100px;margin:30px auto 60px;padding:0 18px;color:#555;text-align:center;font-size:13px}
+    .controls{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:12px}
+    .search{padding:10px 12px;border-radius:999px;border:1px solid #e6e9ee;width:280px}
+    .btn{padding:10px 12px;border-radius:8px;border:0;background:var(--accent);color:#fff;cursor:pointer}
+    @media (prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#071422} body{color:#e6eef8} .card{box-shadow:none} .tag{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.04);color:#ffb8a3}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Top 10 Delicacies from Luzon</h1>
+    <p>Discover famous dishes across Luzon — short descriptions, region, and quick tips.
+    <div class="controls">
+      <input id="search" class="search" placeholder="Search dishes or region..." />
+      <button class="btn" onclick="resetSearch()">Reset</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid" id="grid">
+      <!-- Cards inserted by JavaScript -->
+    </section>
+  </main>
+
+  <footer>
+    Tip: To change or replace images, edit the <code>image</code> URL inside the JavaScript data at the bottom of this file.
+  </footer>
+
+  <script>
+    // Data: top 10 delicacies in Luzon. You can edit this array if you want to change names, descriptions or images.
+    const dishes = [
+      {
+        name: 'Adobo',
+        region: 'Philippines',
+        desc: 'Indigenous Filipinos used vinegar and salt to preserve meat, a practice that predates Spanish arrival.',
+        image: 'PorkAdobo.jpg',
+        tag: 'Pork Adobo'
+      },
+      {
+        name: 'Sinigang na baboy',
+        region: 'Philippines',
+        desc: 'Sinigang is a pre-colonial Filipino soup with roots in indigenous cooking methods that used local, souring agents like tamarind to preserve food and add flavor.',
+        image: 'Sinigang na baboy.jpg',
+        tag: 'Sinigang na Baboy'
+      },
+      {
+        name: 'Sisig',
+        region: 'Pampanga region of Luzon, Philippines',
+        desc: 'a popular and flavorful Filipino dish originating from the Pampanga region.',
+        image: 'Sisig.jpg',
+        tag: 'Sisig'
+      },
+      {
+        name: 'Kare Kare',
+        region: 'Pampanga',
+        desc: 'a Filipino dish featuring a thick savory peanut sauce.',
+        image: 'kare kare.jpg',
+        tag: 'Kare kare'
+      },
+      {
+        name: 'Pinakbet',
+        region: 'Ilocos',
+        desc: ' medley of vegetables like eggplant, okra, bitter melon, and squash, along with protein such as pork belly or shrimp',
+        image: 'pinakbet.jpg',
+        tag: 'pinakbet'
+      },
+      {
+        name: 'Laing',
+        region: 'Bicol',
+        desc: 'a popular, creamy, and often spicy Filipino dish from the Bicol region.',
+        image: 'Laing Recipe.jpg',
+        tag: 'Laing'
+      },
+      {
+        name: 'Bulalo',
+        region: 'Batangas / Cavite',
+        desc: 'beef shank with bone marrow, water, onions, and corn on the cob.',
+        image: 'Bulalo.jpg',
+        tag: 'Bulalo'
+      },
+      {
+        name: 'Bibingka',
+        region: 'Davao / Ilocos',
+        desc: 'traditional Filipino baked rice cake.',
+        image: 'bibingka.jpg',
+        tag: 'Bibingka'
+      },
+      {
+        name: 'Pancit Lucban',
+        region: 'Quezon',
+        desc: 'is a savory mix of stir-fried meats like pork belly and/or shrimp, with a variety of vegetables including chayote, carrots, and bok choy or pechay.',
+        image: 'Pancit Lucban.jpg',
+        tag: 'Pancit Lucban'
+      },
+      {
+        name: 'Pili Nuts',
+        region: 'Bicol (Filipino classic)',
+        desc: 'pili nuts, sugar, and various other ingredients like syrup, butter, oil, flour, eggs, vanilla, and salt.',
+        image: 'Pili nuts.jpg',
+        tag: 'Celebration'
+      }
+    ];
+
+    const grid = document.getElementById('grid');
+    const searchInput = document.getElementById('search');
+
+    function render(list){
+      grid.innerHTML = '';
+      list.forEach(d => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <img loading="lazy" src="${d.image}" alt="${d.name}">
+          <div class="body">
+            <span class="tag">${d.tag}</span>
+            <h3>${d.name}</h3>
+            <p class="desc">${d.desc}</p>
+            <div class="meta"><span>${d.region}</span><span>⭐ 4.6</span></div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filter(query){
+      const q = query.trim().toLowerCase();
+      if(!q) return render(dishes);
+      const filtered = dishes.filter(d => (d.name + ' ' + d.region + ' ' + d.desc + ' ' + d.tag).toLowerCase().includes(q));
+      render(filtered);
+    }
+
+    function resetSearch(){searchInput.value='';filter('');}
+
+    searchInput.addEventListener('input', (e)=>filter(e.target.value));
+
+    // initial render
+    render(dishes);
+  </script>
+</body>
+</html>
